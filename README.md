@@ -1,77 +1,76 @@
-# Agent Development Kit (ADK) Samples
+# <img src="https://raw.githubusercontent.com/google/adk-docs/main/docs/assets/agent-development-kit.png" alt="Agent Development Kit Logo" width="30"> ADK Recipes
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-<img src="https://github.com/google/adk-docs/blob/main/docs/assets/agent-development-kit.png" alt="Agent Development Kit Logo" width="150">
 
-Welcome to the Sample Agents repository! This collection provides ready-to-use agents built on top of the [Agent Development Kit](https://github.com/google/adk-python), designed to accelerate your development process.  These agents cover a range of common use cases and complexities, from simple conversational bots to complex multi-agent workflows.
+Welcome. This is a public collection of ADK recipes — small,
+runnable agents that show how to solve real problems with the
+[Agent Development Kit](https://adk.dev). Fork one as the
+starting point for your own project, or browse the collection to
+learn the patterns.
 
-## ✨ What are Sample Agents?
+Whether you're building a customer service bot, a research
+agent, or something entirely new, the recipes here give you a
+working foundation instead of a blank page.
 
-A Sample Agent is a functional starting point for a foundational agent designed for common application scenarios. It comes pre-packaged with core logic (like different agents using different tools, evaluation, human in the loop) relevant to a specific use case or industry. While functional, a Sample Agent typically requires customization (e.g., adjusting specific responses or integrating with external systems) to be fully operational. Each agent includes instructions on how it can be customized.
+## Try a recipe
 
-## 🚀 Getting Started
+Recipes live in three places:
 
-Follow these steps to set up and run the sample agents:
+- **[`core/`](./core/)** — canonical patterns curated by the
+  `agents-cli` team. Small, focused recipes that teach one thing
+  well (OAuth flows, session memory, guardrails, RAG patterns).
+- **[`contrib/`](./contrib/)** — community-contributed and vertical
+  deployable agents (e.g., `contrib/python/retail-product-search`,
+  `contrib/python/retail-virtual-tryon`) that deploy to Gemini Enterprise Agent
+  Platform (Agent Engine), Gemini Enterprise (GE), Cloud Run, and Agent Garden.
+- **[`plugins/`](./plugins/)** — domain-specific vertical skill plugins
+  (e.g., `plugins/retail/skills/product-search`, `plugins/retail/skills/virtual-tryon`)
+  that ship as installable AI coding-assistant / GE Desktop skills (`SKILL.md`
+  and `EVAL.yaml`).
 
-1.  **Prerequisites:**
-    *   **Install the ADK Samples:** Ensure you have the Agent Development Kit installed and configured. Follow the [ADK Installation Guide](https://google.github.io/adk-docs/get-started/installation/).
-    *   **Set Up Environment Variables:** Each agent example relies on a `.env` file for configuration (like API keys, Google Cloud project IDs, and location). This keeps secrets out of the code.
-        *   You will need to create a `.env` file in each agent's directory you wish to run (usually by copying the provided `.env.example`).
-        *   Setting up these variables, especially obtaining Google Cloud credentials, requires careful steps. Refer to the **Environment Setup** section in the [ADK Installation Guide](https://google.github.io/adk-docs/get-started/installation/) for detailed instructions.
-    *   **Google Cloud Project (Recommended):** While some agents might run locally with just an API key, most leverage Google Cloud services like Vertex AI and BigQuery. A configured Google Cloud project is highly recommended. See the [ADK Quickstart](https://google.github.io/adk-docs/get-started/quickstart/) for setup details.
+Each recipe has its own `README.md` with setup and run
+instructions.
 
+## Prerequisites
 
-2.  **Clone this repository:**
-You can install the ADK samples via cloning it from the public repository by
-    ```bash
-    git clone https://github.com/google/adk-samples.git
-    cd adk-samples
-    ```
+Install ADK from the
+[ADK Get Started guide](https://adk.dev/get-started). Language
+SDKs:
 
-3.  **Explore the Agents:**
+- [ADK Python](https://github.com/google/adk-python)
+- [ADK TypeScript](https://github.com/google/adk-js)
+- [ADK Go](https://github.com/google/adk-go)
+- [ADK Java](https://github.com/google/adk-java)
+- [ADK Kotlin](https://github.com/google/adk-kotlin)
 
-*   Navigate to the `agents/` directory.
-*   The `agents/README.md` provides an overview and categorization of the available agents.
-*   Browse the subdirectories. Each contains a specific sample agent with its own `README.md`.
+## Contributing a recipe
 
-4.  **Run an Agent:**
-    *   Choose an agent from the `agents/` directory.
-    *   Navigate into that agent's specific directory (e.g., `cd agents/llm-auditor`).
-    *   Follow the instructions in *that agent's* `README.md` file for specific setup (like installing dependencies via `poetry install`) and running the agent.
+Start with the [Recipe Checklist](./docs/recipe-checklist.md) —
+one page, everything you need to ship. If you want the full
+context and tooling reference, the
+[Recipe Handbook](./docs/recipe-handbook/README.md) has the deep
+detail.
 
-    Browse the folders in this repository. Each agent and tool have its own `README.md` file with detailed instructions.
+**Repo skills** — the AI coding-assistant helpers used to build this
+repo (recipe scaffolding, manifest generation, pyproject alignment,
+and more) — live in [`.agents/skills/`](./.agents/skills/). Not to be
+confused with **plugins**, which are recipes shipped to users
+under `plugins/<vertical>/<solution>/`.
 
-**Notes:**
-* These agents have been built and tested using [Google models](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models) on Vertex AI. You can test these samples with other models as well. Please refer to [ADK Tutorials](https://google.github.io/adk-docs/agents/models/) to use other models for these samples. 
+## Getting help
 
-## 🧱 Repository Structure
-```bash
-.
-├── agents                  # Contains individual agent samples 
-│   ├── agent1              # Specific agent directory
-│   │   └── README.md       # Agent-specific instructions    
-│   ├── agent2
-│   │   └── README.md
-│   ├── ...   
-│   └── README.md           # Overview and categorization of agents
-└── README.md               # This file (Repository overview)
-```
+Open a GitHub issue at
+[github.com/google/adk-recipes/issues](https://github.com/google/adk-recipes/issues)
+— for bugs, questions, or to propose a new `contrib/` recipe.
 
-## ℹ️ Getting help
+## License
 
-If you have any questions or if you found any problems with this repository, please report through [GitHub issues]( https://github.com/google/adk-samples/issues).
+Apache 2.0 — see [LICENSE](./LICENSE).
 
-## 🤝 Contributing
+## Disclaimer
 
-We welcome contributions from the community! Whether it's bug reports, feature requests, documentation improvements, or code contributions, please see our [**Contributing Guidelines**](https://github.com/google/adk-samples/blob/main/CONTRIBUTING.md) to get started.
-
-## 📄 License
-
-This project is licensed under the Apache 2.0 License - see the [LICENSE](https://github.com/google/adk-samples/blob/main/LICENSE) file for details.
-
-## Disclaimers
-
-This is not an officially supported Google product. This project is not eligible for the [Google Open Source Software Vulnerability Rewards Program](https://bughunters.google.com/open-source-security).
-
-This project is intended for demonstration purposes only. It is not intended for use in a production environment.
+Not an officially supported Google product. Not eligible for the
+[Google OSS Vulnerability Rewards Program](https://bughunters.google.com/open-source-security).
+Recipes are for demonstration and as starting points, not
+production use.
